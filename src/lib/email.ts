@@ -45,6 +45,8 @@ export const sendPasswordResetEmail = async (to: string, url: string) => {
   }
 };
 
+export class InviteDeliveryError extends Error {}
+
 export const sendInviteEmail = async (
   inviteId: number,
   to: string,
@@ -73,6 +75,9 @@ export const sendInviteEmail = async (
     }
   } catch (error) {
     await db.delete(invitations).where(eq(invitations.id, inviteId));
-    throw error;
+    throw new InviteDeliveryError(
+      "Could not send the invitation email. Please contact your administrator.",
+      { cause: error },
+    );
   }
 };

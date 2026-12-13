@@ -5,7 +5,7 @@ import { db } from "../src/db/db.js";
 import { classes, invitations, newInvitation } from "../src/db/schema/app.js";
 import { user } from "../src/db/schema/auth.js";
 import { requireAuth, requireRole } from "../src/middleware/auth.js";
-import { sendInviteEmail } from "../src/lib/email.js";
+import { InviteDeliveryError, sendInviteEmail } from "../src/lib/email.js";
 
 const router = express.Router();
 
@@ -144,9 +144,10 @@ router.post("/", requireAuth, requireRole("admin", "teacher"), async (req, res) 
         return res.status(201).json({ data: invite });
     } catch (error) {
         console.error(error);
-        return res.status(500).json({
-            message: error instanceof Error ? error.message : "Failed to create invite",
-        });
+        if (error instanceof InviteDeliveryError) {
+            return res.status(502).json({ message: error.message });
+        }
+        return res.status(500).json({ message: "Failed to create invite" });
     }
 });
 

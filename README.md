@@ -115,12 +115,15 @@ For Workers locally: copy `.dev.vars.example` → `.dev.vars`, then `npm run cf:
 | `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `ADMIN_NAME` | Used only by `seed:admin` |
 | `PORT` | Local listen port (default `8000`) |
 
+For invitations and password resets, set `EMAIL_FROM` to an address on a [domain verified in Resend](https://resend.com/docs/api-reference/errors) for the account that owns `RESEND_API_KEY`. The sample `onboarding@resend.dev` sender can only send to the account owner's address. If the server logs say the domain is unverified, check the exact sender domain before retrying the invite.
+
 When the frontend proxies `/api` (Vite or Vercel), set `BETTER_AUTH_URL` to the **frontend** origin so session cookies stay first-party (`SameSite=Lax`).
 
 ## Scripts
 
 | Script | Description |
 |--------|-------------|
+| `npm test` | Build and test invitation delivery with mocked services (Node 22.3+ with experimental module mocks) |
 | `npm run dev` | Watch mode via `tsx` |
 | `npm run build` / `start` | Compile and run Node build |
 | `npm run db:generate` | Generate Drizzle migrations |

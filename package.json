@@ -17,7 +17,7 @@
     "db:demo": "tsx src/crud-demo.ts",
     "seed:admin": "tsx scripts/seed-admin.ts",
     "cleanup:sessions": "tsx scripts/cleanup-sessions.ts",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "npm run build && node --experimental-test-module-mocks --test tests/invites.test.mjs"
   },
   "keywords": [],
   "author": "",
